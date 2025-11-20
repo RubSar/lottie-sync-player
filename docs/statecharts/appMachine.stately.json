@@ -1,0 +1,220 @@
+{
+  "id": "app",
+  "type": "machine",
+  "initial": "idle",
+  "context": {
+    "files": [null, null, null, null],
+    "layout": 1,
+    "autoLayoutEnabled": true,
+    "isSingleFileMode": false,
+    "globalPlaying": false,
+    "globalLoop": false,
+    "globalSpeed": 1.0,
+    "globalZoom": 100,
+    "players": {},
+    "error": null
+  },
+  "states": {
+    "idle": {
+      "on": {
+        "LOAD_FILES": {
+          "target": "loadingFiles"
+        }
+      }
+    },
+    "loadingFiles": {
+      "invoke": {
+        "id": "loadFiles",
+        "src": "parseLottieFileService",
+        "onDone": {
+          "target": "ready",
+          "actions": ["assignFiles", "assignPlayers"]
+        },
+        "onError": {
+          "target": "error",
+          "actions": ["assignError"]
+        }
+      },
+      "on": {
+        "STOP_ALL": {
+          "target": "idle"
+        }
+      }
+    },
+    "ready": {
+      "entry": [
+        "ensureAllPlayersSpawned",
+        "updateAutoLayout",
+        "syncPlayersInSingleFileMode"
+      ],
+      "on": {
+        "PLAY_ALL": {
+          "target": "playing",
+          "actions": ["setGlobalPlaying", "startAllPlayers"]
+        },
+        "PAUSE_ALL": {
+          "target": "paused",
+          "actions": ["setGlobalPaused", "pauseAllPlayers"]
+        },
+        "STOP_ALL": {
+          "target": "ready",
+          "actions": ["setGlobalPaused", "stopAllPlayers"]
+        },
+        "SEEK_ALL": {
+          "actions": ["seekAllPlayers"]
+        },
+        "SEEK_BY_ALL": {
+          "actions": ["seekByAllPlayers"]
+        },
+        "SET_SPEED": {
+          "actions": ["updateGlobalSpeed", "broadcastSpeedToPlayers"]
+        },
+        "SET_LOOP_ALL": {
+          "actions": ["updateGlobalLoop", "broadcastLoopToPlayers"]
+        },
+        "ZOOM_IN": {
+          "actions": ["updateGlobalZoomIn", "broadcastZoomToPlayers"]
+        },
+        "ZOOM_OUT": {
+          "actions": ["updateGlobalZoomOut", "broadcastZoomToPlayers"]
+        },
+        "SET_LAYOUT": {
+          "actions": ["updateLayout", "syncPlayersOnLayoutChange"]
+        },
+        "REPLACE_FILE": {
+          "target": "loadingFiles"
+        },
+        "REMOVE_FILE": {
+          "actions": ["removeFile", "updateAutoLayout"]
+        },
+        "LOAD_FILES": {
+          "target": "loadingFiles"
+        },
+        "ADD_FILE": {
+          "actions": ["addSingleFile"]
+        },
+        "ASSIGN_ADD_FILE_RESULT": {
+          "actions": ["assignAddFileResult"]
+        },
+        "ASSIGN_ERROR": {
+          "actions": ["assignError"]
+        },
+        "SYNC_PLAYERS": {
+          "actions": ["syncPlayersInSingleFileMode"]
+        }
+      }
+    },
+    "playing": {
+      "entry": ["setGlobalPlaying", "ensureAllPlayersPlaying"],
+      "on": {
+        "PAUSE_ALL": {
+          "target": "paused",
+          "actions": ["setGlobalPaused", "pauseAllPlayers"]
+        },
+        "STOP_ALL": {
+          "target": "ready",
+          "actions": ["setGlobalPaused", "stopAllPlayers"]
+        },
+        "SEEK_ALL": {
+          "actions": ["seekAllPlayers"]
+        },
+        "SEEK_BY_ALL": {
+          "actions": ["seekByAllPlayers"]
+        },
+        "SET_SPEED": {
+          "actions": ["updateGlobalSpeed", "broadcastSpeedToPlayers"]
+        },
+        "SET_LOOP_ALL": {
+          "actions": ["updateGlobalLoop", "broadcastLoopToPlayers"]
+        },
+        "ZOOM_IN": {
+          "actions": ["updateGlobalZoomIn", "broadcastZoomToPlayers"]
+        },
+        "ZOOM_OUT": {
+          "actions": ["updateGlobalZoomOut", "broadcastZoomToPlayers"]
+        },
+        "SET_LAYOUT": {
+          "actions": ["updateLayout", "syncPlayersOnLayoutChange"]
+        },
+        "REPLACE_FILE": {
+          "target": "loadingFiles"
+        },
+        "REMOVE_FILE": {
+          "target": "ready",
+          "actions": ["removeFile"]
+        },
+        "ADD_FILE": {
+          "actions": ["addSingleFile"]
+        },
+        "ASSIGN_ADD_FILE_RESULT": {
+          "actions": ["assignAddFileResult"]
+        },
+        "ASSIGN_ERROR": {
+          "actions": ["assignError"]
+        }
+      }
+    },
+    "paused": {
+      "entry": ["setGlobalPaused", "ensureAllPlayersPaused"],
+      "on": {
+        "PLAY_ALL": {
+          "target": "playing",
+          "actions": ["setGlobalPlaying", "startAllPlayers"]
+        },
+        "STOP_ALL": {
+          "target": "ready",
+          "actions": ["setGlobalPaused", "stopAllPlayers"]
+        },
+        "SEEK_ALL": {
+          "actions": ["seekAllPlayers"]
+        },
+        "SEEK_BY_ALL": {
+          "actions": ["seekByAllPlayers"]
+        },
+        "SET_SPEED": {
+          "actions": ["updateGlobalSpeed", "broadcastSpeedToPlayers"]
+        },
+        "SET_LOOP_ALL": {
+          "actions": ["updateGlobalLoop", "broadcastLoopToPlayers"]
+        },
+        "ZOOM_IN": {
+          "actions": ["updateGlobalZoomIn", "broadcastZoomToPlayers"]
+        },
+        "ZOOM_OUT": {
+          "actions": ["updateGlobalZoomOut", "broadcastZoomToPlayers"]
+        },
+        "SET_LAYOUT": {
+          "actions": ["updateLayout", "syncPlayersOnLayoutChange"]
+        },
+        "REPLACE_FILE": {
+          "target": "loadingFiles"
+        },
+        "REMOVE_FILE": {
+          "target": "ready",
+          "actions": ["removeFile"]
+        },
+        "ADD_FILE": {
+          "actions": ["addSingleFile"]
+        },
+        "ASSIGN_ADD_FILE_RESULT": {
+          "actions": ["assignAddFileResult"]
+        },
+        "ASSIGN_ERROR": {
+          "actions": ["assignError"]
+        }
+      }
+    },
+    "error": {
+      "on": {
+        "LOAD_FILES": {
+          "target": "loadingFiles",
+          "actions": ["clearError"]
+        },
+        "STOP_ALL": {
+          "target": "idle",
+          "actions": ["clearError"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "id": "player",
+  "type": "machine",
+  "initial": "idle",
+  "context": {
+    "slotId": 0,
+    "file": null,
+    "selectedPlayerEngine": "dotlottie",
+    "selectedPlayerVersion": "latest",
+    "instance": null,
+    "currentFrame": 0,
+    "totalFrames": 0,
+    "speed": 1.0,
+    "loop": false,
+    "zoom": 100,
+    "status": "idle"
+  },
+  "states": {
+    "idle": {
+      "entry": ["cleanupInstance", "setStatusIdle"],
+      "on": {
+        "LOAD_FILE": {
+          "target": "loading",
+          "actions": ["assignFile"]
+        }
+      }
+    },
+    "loading": {
+      "entry": ["prepareLoading"],
+      "invoke": {
+        "id": "loadInstance",
+        "src": "loadPlayerInstanceService",
+        "onDone": {
+          "target": "ready",
+          "actions": ["assignInstance", "updateDuration"]
+        },
+        "onError": {
+          "target": "error",
+          "actions": ["assignError"]
+        }
+      },
+      "on": {
+        "SET_INSTANCE": {
+          "target": "ready",
+          "actions": ["attachInstanceListeners", "assignInstance"]
+        },
+        "REMOVE_FILE": {
+          "target": "idle",
+          "actions": ["cleanupInstance", "resetState"]
+        }
+      }
+    },
+    "ready": {
+      "entry": ["setStatusStopped"],
+      "on": {
+        "SET_INSTANCE": {
+          "actions": ["attachInstanceListeners", "assignInstance"]
+        },
+        "PLAY": {
+          "target": "playing",
+          "actions": ["playInstance"]
+        },
+        "PAUSE": {
+          "actions": ["setStatusPaused"]
+        },
+        "STOP": {
+          "target": "ready",
+          "actions": ["stopInstance", "setStatusStopped"]
+        },
+        "SEEK": {
+          "actions": ["updateSeekFrame", "seekInstanceImpl"]
+        },
+        "SET_SPEED": {
+          "actions": ["updateSpeed", "applySpeedToInstance"]
+        },
+        "SET_LOOP": {
+          "actions": ["updateLoop", "applyLoopToInstance"]
+        },
+        "SET_ZOOM": {
+          "actions": ["updateZoom", "applyZoomToInstance"]
+        },
+        "SYNC_WITH_FIRST_PLAYER": {
+          "actions": ["syncWithFirstPlayer"]
+        },
+        "UPDATE_STATUS": {
+          "actions": ["updateStatus"]
+        },
+        "UPDATE_FRAMES": {
+          "actions": ["updateFrames"]
+        },
+        "CHANGE_ENGINE": {
+          "target": "loading",
+          "actions": ["updateEngine", "updateVersion"]
+        },
+        "REMOVE_FILE": {
+          "target": "idle",
+          "actions": ["cleanupInstance", "resetState"]
+        },
+        "LOAD_FILE": {
+          "target": "loading",
+          "actions": ["assignFile"]
+        }
+      }
+    },
+    "playing": {
+      "entry": ["playInstance", "setStatusPlaying"],
+      "on": {
+        "PAUSE": {
+          "target": "paused",
+          "actions": ["pauseInstance"]
+        },
+        "STOP": {
+          "target": "ready",
+          "actions": ["stopInstance", "setStatusStopped"]
+        },
+        "UPDATE_STATUS": {
+          "actions": ["updateStatus"]
+        },
+        "SEEK": {
+          "actions": ["updateSeekFrame", "seekInstanceImpl"]
+        },
+        "SET_SPEED": {
+          "actions": ["updateSpeed", "applySpeedToInstance"]
+        },
+        "SET_LOOP": {
+          "actions": ["updateLoop", "applyLoopToInstance"]
+        },
+        "SET_ZOOM": {
+          "actions": ["updateZoom", "applyZoomToInstance"]
+        },
+        "SYNC_WITH_FIRST_PLAYER": {
+          "actions": ["syncWithFirstPlayer"]
+        },
+        "UPDATE_FRAMES": {
+          "actions": ["updateFrames"]
+        },
+        "CHANGE_ENGINE": {
+          "target": "loading",
+          "actions": ["updateEngine", "updateVersion"]
+        },
+        "REMOVE_FILE": {
+          "target": "idle",
+          "actions": ["cleanupInstance", "resetState"]
+        },
+        "LOAD_FILE": {
+          "target": "loading",
+          "actions": ["assignFile"]
+        }
+      }
+    },
+    "paused": {
+      "entry": ["pauseInstance", "setStatusPaused"],
+      "on": {
+        "PLAY": {
+          "target": "playing",
+          "actions": ["playInstance"]
+        },
+        "STOP": {
+          "target": "ready",
+          "actions": ["stopInstance", "setStatusStopped"]
+        },
+        "UPDATE_STATUS": {
+          "actions": ["updateStatus"]
+        },
+        "SEEK": {
+          "actions": ["updateSeekFrame", "seekInstanceImpl"]
+        },
+        "SET_SPEED": {
+          "actions": ["updateSpeed", "applySpeedToInstance"]
+        },
+        "SET_LOOP": {
+          "actions": ["updateLoop", "applyLoopToInstance"]
+        },
+        "SET_ZOOM": {
+          "actions": ["updateZoom", "applyZoomToInstance"]
+        },
+        "SYNC_WITH_FIRST_PLAYER": {
+          "actions": ["syncWithFirstPlayer"]
+        },
+        "UPDATE_FRAMES": {
+          "actions": ["updateFrames"]
+        },
+        "CHANGE_ENGINE": {
+          "target": "loading",
+          "actions": ["updateEngine", "updateVersion"]
+        },
+        "REMOVE_FILE": {
+          "target": "idle",
+          "actions": ["cleanupInstance", "resetState"]
+        },
+        "LOAD_FILE": {
+          "target": "loading",
+          "actions": ["assignFile"]
+        }
+      }
+    },
+    "error": {
+      "entry": ["setStatusError"],
+      "on": {
+        "LOAD_FILE": {
+          "target": "loading",
+          "actions": ["clearError", "assignFile"]
+        },
+        "REMOVE_FILE": {
+          "target": "idle",
+          "actions": ["clearError", "cleanupInstance", "resetState"]
+        }
+      }
+    }
+  }
+}
