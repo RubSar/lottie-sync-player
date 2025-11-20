@@ -19,4 +19,4 @@ export type {
 export type { PlayerContext, PlayerEvent } from './player.types';
 
 /* eslint-disable  @typescript-eslint/no-explicit-any */
-export type UnhandledAny = any
+export type UnhandledAny = any;

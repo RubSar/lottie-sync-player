@@ -1,6 +1,6 @@
 export const SUPPORTED_PLAYERS = [
   { name: 'DotLottie' },
-  { name: 'LottieWeb' },
+  { name: 'WebLottie' },
   { name: 'Skottie', disabled: true },
 ];
 
@@ -21,12 +21,12 @@ export const SKOTTIE_VERSIONS = ['0.1.0', '0.2.0'];
 
 export const SUPPORTED_VERSIONS: Record<string, string[]> = {
   DotLottie: DOT_LOTTIE_VERSIONS,
-  LottieWeb: LOTTIE_WEB_VERSIONS,
+  WebLottie: LOTTIE_WEB_VERSIONS,
   Skottie: SKOTTIE_VERSIONS,
 };
 
 export const DEFAULT_PLAYER_VERSION = {
   DotLottie: DOT_LOTTIE_VERSIONS[0],
-  LottieWeb: LOTTIE_WEB_VERSIONS[0],
+  WebLottie: LOTTIE_WEB_VERSIONS[0],
   Skottie: SKOTTIE_VERSIONS[0],
 };

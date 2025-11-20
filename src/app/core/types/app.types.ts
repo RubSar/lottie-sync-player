@@ -2,12 +2,13 @@ import type { ActorRef } from 'xstate';
 import type { LayoutSlots } from '@/features/layout/types';
 import type { FileSlot } from './common.types';
 import type { PlayerEvent } from './player.types';
+import type { UnhandledAny } from '@/core/types/index';
 
 /**
  * AppContext defines the global application state managed by the app machine.
  */
 export interface AppContext {
-  /** Array of file slots (max 4 slots, can contain null for empty slots) */
+  /** Array of file slots (can contain null for empty slots) */
   files: Array<FileSlot | null>;
   /** Layout configuration: 1 = 1x1, 2 = 1x2, 3 = 1x3, 4 = 2x2 */
   layout: LayoutSlots;
@@ -19,12 +20,12 @@ export interface AppContext {
   globalPlaying: boolean;
   /** Global loop setting - true when all players should loop */
   globalLoop: boolean;
-  /** Global playback speed (default: 1.0) */
+  /** Global playback speed */
   globalSpeed: number;
-  /** Global zoom level in percentage (default: 100, min: 50, max: 200, step: 25) */
+  /** Global zoom level in percentage */
   globalZoom: number;
-  /** Map of player actor references keyed by slot ID (e.g., 'player-1', 'player-2', 'player-3', 'player-4') */
-  players: Record<string, ActorRef<any, PlayerEvent>>;
+  /** Map of player actor references keyed by slot ID (e.g., 'player-1', 'player-2') */
+  players: Record<string, ActorRef<UnhandledAny, PlayerEvent>>;
   /** Error message if an error occurred during file loading */
   error: string | null;
 }
@@ -57,7 +58,6 @@ export type AppEvent =
 
 /**
  * Service response type for the loadFiles service.
- * This provides strong typing for the service output.
  */
 export interface LoadFilesServiceResponse {
   /** Array of FileSlot objects (max 4, can contain null for empty slots) */

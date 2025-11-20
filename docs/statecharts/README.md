@@ -367,7 +367,7 @@ The app machine implements a snapshot-based undo/redo system:
      // Return component ref or player API object
    ```
 
-2. **LottieWeb Player:**
+2. **WebLottie Player:**
 
    ```typescript
    case 'lottie-web':

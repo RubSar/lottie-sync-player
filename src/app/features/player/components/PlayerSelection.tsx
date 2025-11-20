@@ -2,11 +2,8 @@ import { PlayerDropdown } from '@/features/player/components/PlayerDropdown';
 import { Button } from '@/ui/Button';
 
 interface PlayerSelectionProps {
-  /** Callback when player selection changes */
   onSelectPlayer: (player: string) => void;
-  /** Callback when remove button is clicked */
   onRemove: VoidFunction;
-  /** Currently selected player name */
   selectedPlayer: string;
 }
 

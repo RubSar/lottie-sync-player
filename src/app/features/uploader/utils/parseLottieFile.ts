@@ -32,10 +32,7 @@ function isValidLottieAnimation(json: JSON): boolean {
 }
 
 /**
- * Parses a .lottie file (ZIP archive) or a .json file and extracts the animation JSON data.
- *
- * @param file - The .lottie or .json file to parse
- * @returns Promise resolving to ParsedLottieFile with animation JSON and blob URL
+ * Parses a .lottie file (ZIP archive) and extracts the animation JSON data.
  */
 export const parseLottieFile = async (
   file: File,
@@ -61,7 +58,6 @@ export const parseLottieFile = async (
       };
     }
 
-    // Handle .lottie files (ZIP archives)
     const zip = await JSZip.loadAsync(file);
     const allFiles = Object.keys(zip.files);
 

@@ -15,9 +15,9 @@ import { makePlayerId } from '@/features/player/utils/makeId';
 import { Loading } from '@/ui/Loading';
 import { PlayerFileError } from './PlayerFileError';
 
-const LottieWebPlayer = lazy(() =>
-  import('@/infrastructure/players/LottieWebPlayer').then((module) => ({
-    default: module.LottieWebPlayer,
+const WebLottiePlayer = lazy(() =>
+  import('@/infrastructure/players/WebLottiePlayer').then((module) => ({
+    default: module.WebLottiePlayer,
   })),
 );
 
@@ -26,6 +26,13 @@ const DotLottiePlayer = lazy(() =>
     default: module.DotLottiePlayer,
   })),
 );
+
+// Map player name to engine type
+const engineMap: Record<string, 'dotlottie' | 'lottie-web' | 'skottie'> = {
+  DotLottie: 'dotlottie',
+  WebLottie: 'lottie-web',
+  Skottie: 'skottie',
+};
 
 interface PlayerSlotProps {
   onFileAdd: (files: File[]) => Promise<void>;
@@ -36,8 +43,6 @@ interface PlayerSlotProps {
 }
 
 /**
- * PlayerSlot Component
- *
  * Represents a single player section in the multi-player grid.
  * Each slot can have its own file upload, player selection, and player instance.
  * Shows an uploader when empty.
@@ -51,7 +56,6 @@ export const PlayerSlot = ({
 }: PlayerSlotProps) => {
   const [selectedPlayer, setSelectedPlayer] = useState<string>('DotLottie');
 
-  // Get file from app machine context
   // In single file mode, always use the first file (index 0) for all slots
   // Otherwise, use the file at the slotIndex
   const file = useAppMachineSelector((state) => {
@@ -63,11 +67,9 @@ export const PlayerSlot = ({
   const allFiles = useAppMachineSelector((state) => state.context.files);
   const hasAnyFiles = allFiles.some((f) => f !== null && f.parsedFile !== null);
 
-  // Get current layout and send function for layout changes
   const layout = useAppMachineSelector((state) => state.context.layout);
   const { send } = useAppMachine();
 
-  // Get player actor
   const playerId = makePlayerId(slotIndex + 1);
   const playerActor = usePlayerActor(playerId);
 
@@ -118,7 +120,6 @@ export const PlayerSlot = ({
   const hasFile = file !== null && file.parsedFile !== null;
   const isEmpty = !hasFile;
 
-  // Get error message if available
   const errorMessage = isError
     ? (playerState?.context as any)?.error || 'Failed to load file'
     : null;
@@ -180,7 +181,6 @@ export const PlayerSlot = ({
 
   /**
    * Handles file upload for this slot
-   * Validates and calls parent's onFileAdd which will parse the file
    */
   const handleFileLoad = async (files: File[]) => {
     await onFileAdd(files);
@@ -188,13 +188,6 @@ export const PlayerSlot = ({
 
   const handlePlayerChange = (player: string) => {
     setSelectedPlayer(player);
-
-    // Map player name to engine type
-    const engineMap: Record<string, 'dotlottie' | 'lottie-web' | 'skottie'> = {
-      DotLottie: 'dotlottie',
-      LottieWeb: 'lottie-web',
-      Skottie: 'skottie',
-    };
 
     const engine = engineMap[player];
     if (engine && playerActor) {
@@ -206,25 +199,11 @@ export const PlayerSlot = ({
     }
   };
 
-  /**
-   * Handles removing the file from this slot
-   * In single file mode:
-   * - If multiple slots are showing (layout > 1): reduce layout by 1 (hide slot)
-   * - If only one slot is showing (layout === 1): remove the file and return to initial state
-   * In normal mode:
-   * - Remove the file from the slot
-   */
   const handleRemove = () => {
-    if (isSingleFileMode) {
-      // In single file mode, check current layout
-      if (layout > 1) {
-        // Multiple slots showing - reduce layout by 1 to hide this slot
-        const newLayout = (layout - 1) as LayoutSlots;
-        send({ type: 'SET_LAYOUT', layout: newLayout });
-      } else {
-        // Only one slot showing (layout === 1) - remove the file
-        onFileRemove();
-      }
+    // In single file mode, if multiple slots are showing reduce layout by 1
+    if (isSingleFileMode && layout > 1) {
+      const newLayout = (layout - 1) as LayoutSlots;
+      send({ type: 'SET_LAYOUT', layout: newLayout });
     } else {
       // Normal mode - remove the file
       onFileRemove();
@@ -267,11 +246,11 @@ export const PlayerSlot = ({
             errorMessage={errorMessage}
           />
         ) : hasFile && playerState ? (
-          /* State 3: Player - Valid file loaded (show state display like PlayerSlotXState) */
+          /* State 3: Player - Valid file loaded */
           <div className="flex-1 flex flex-col p-4 overflow-auto">
             <Suspense fallback={<Loading>Loading player...</Loading>}>
-              {selectedPlayer === 'LottieWeb' && (
-                <LottieWebPlayer
+              {selectedPlayer === 'WebLottie' && (
+                <WebLottiePlayer
                   animationData={file.parsedFile?.animationJson ?? {}}
                   playerId={playerId}
                   isLoaded={!isNotLoaded}

@@ -21,8 +21,7 @@ export const GlobalControls = () => {
   const loop = useAppMachineSelector((state) => state.context.globalLoop);
   const zoom = useAppMachineSelector((state) => state.context.globalZoom);
 
-  // Check if we have any files loaded
-  // Only return true if there are actually files with parsedFile, not just based on state
+  // Check if we have any files loaded and parsed
   const hasFiles = useAppMachineSelector((state) => {
     const files = state.context.files || [];
     // Check if any file exists and has a parsedFile

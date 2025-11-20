@@ -99,7 +99,6 @@ export const Controls = ({
 
   const handleSeek = (seek: number) => {
     // For global controls, this is called with relative frames (positive/negative)
-    // Pass it through to onSeek if provided
     if (onSeek) {
       onSeek(seek);
     }
@@ -114,7 +113,6 @@ export const Controls = ({
           : 'gap-4 p-0 border-0 shadow-none',
       )}
     >
-      {/* Layout Selector */}
       {isGlobal && layout && onLayoutChange && (
         <LayoutSelector
           disabled={disabled}
@@ -158,14 +156,12 @@ export const Controls = ({
           onChange={onLoopChange}
         />
 
-        {/* Speed Control */}
         <SpeedControl
           speed={speed}
           disabled={disabled}
           onChange={onSpeedChange}
         />
 
-        {/* Zoom Controls */}
         <ZoomControl
           disabled={disabled}
           zoom={zoom}

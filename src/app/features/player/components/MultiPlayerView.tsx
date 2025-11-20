@@ -14,26 +14,20 @@ export const MultiPlayerView = () => {
   const { send } = useAppMachine();
   const layout = useLayout();
 
-  // Check if any files are already loaded (reactive)
   const hasAnyFiles = useAppMachineSelector((state) =>
     state.context.files.some((f) => f !== null && f.parsedFile !== null),
   );
-  // Get files from app machine
+
   const files = useAppMachineSelector((state) => state.context.files);
 
-  // Get isSingleFileMode from app machine
   const isSingleFileMode = useAppMachineSelector(
     (state) => state.context.isSingleFileMode,
   );
 
-  // Convert files to ParsedLottieFile array format for getDisplaySlots
   const parsedFiles = useMemo(() => {
     return files.map((file) => file?.parsedFile || undefined);
   }, [files]);
 
-  // Create display slots array with duplication behavior for 1-file case
-  // When fileCount === 1 and layout > 1, duplicates the file to fill all slots
-  // This only returns the VISIBLE portion - hidden files are preserved in parsedFiles
   const displaySlots = useMemo(
     () => getDisplaySlots(parsedFiles, layout),
     [parsedFiles, layout],
@@ -90,8 +84,6 @@ export const MultiPlayerView = () => {
                     // In single file mode, always remove from index 0
                     handleFileRemove(0);
                   } else {
-                    // In normal mode, find the actual file index in the files array
-                    // that corresponds to the file being displayed in this slot
                     const fileIndex = files.findIndex(
                       (f) => f?.parsedFile === fileForSlot,
                     );

@@ -38,7 +38,7 @@ export const createPlayerMachine = (slotId: number) =>
         },
 
         loading: {
-          // DotLottie and LottieWeb: instances provided via SET_INSTANCE event from React components
+          // DotLottie and WebLottie: instances provided via SET_INSTANCE event from React components
           invoke: {
             id: 'loadInstance',
             src: fromPromise(async ({ input }: { input: PlayerContext }) => {
@@ -48,7 +48,7 @@ export const createPlayerMachine = (slotId: number) =>
 
               const { selectedPlayerEngine } = input;
 
-              // DotLottie and LottieWeb instances are provided via SET_INSTANCE event from React
+              // DotLottie and WebLottie instances are provided via SET_INSTANCE event from React
               // Return unresolved promise to allow SET_INSTANCE to transition to ready
               if (
                 selectedPlayerEngine === 'dotlottie' ||
@@ -467,7 +467,7 @@ export const createPlayerMachine = (slotId: number) =>
                 }
               });
             }
-            // LottieWeb loop cannot be changed dynamically after initialization
+            // WebLottie loop cannot be changed dynamically after initialization
           } catch (error) {
             console.error(
               `Error setting loop for slot ${context.slotId}:`,

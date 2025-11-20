@@ -6,24 +6,22 @@ import { usePlayerActor } from '@/app/core/hooks';
 import type { UnhandledAny } from '@/core/types';
 
 /**
- * Lottie-Web Player Wrapper
- *
  * Uses the lottie-web library to render Lottie animations.
  * This player works with the animation JSON data directly.
  * Integrates with XState machines similar to DotLottiePlayer.
  */
 
-interface LottieWebPlayerProps {
+interface WebLottiePlayerProps {
   animationData: object;
   playerId: string;
   isLoaded?: boolean;
 }
 
-export const LottieWebPlayer = ({
+export const WebLottiePlayer = ({
   animationData,
   playerId,
   isLoaded = false,
-}: LottieWebPlayerProps) => {
+}: WebLottiePlayerProps) => {
   const playerActor = usePlayerActor(playerId);
   const containerRef = useRef<HTMLDivElement>(null);
   const animInstance = useRef<AnimationItem | null>(null);

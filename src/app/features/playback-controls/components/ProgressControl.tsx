@@ -12,14 +12,14 @@ export interface ProgressControlProps {
 }
 
 export const ProgressControl = ({
-  max,
-  value,
-  disabled,
-  onChange,
-  onMouseUp,
-  onTouchEnd,
   onTouchStart,
   onMouseDown,
+  onTouchEnd,
+  onMouseUp,
+  onChange,
+  disabled,
+  value,
+  max,
 }: ProgressControlProps) => {
   const actualValue = Math.ceil(value ? value + 1 : 0);
   const progressPercent = max > 0 ? (actualValue / max) * 100 : 0;
@@ -28,17 +28,17 @@ export const ProgressControl = ({
     <>
       <input
         type="range"
-        min="0"
         max={max}
         step="1"
-        value={actualValue}
+        min="0"
         onChange={(e) => onChange(Number(e.target.value))}
-        onMouseDown={onMouseDown}
-        onMouseUp={onMouseUp}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-        disabled={disabled}
         className="progress-range h-2 rounded-lg flex-1"
+        onTouchStart={onTouchStart}
+        onMouseDown={onMouseDown}
+        onTouchEnd={onTouchEnd}
+        onMouseUp={onMouseUp}
+        disabled={disabled}
+        value={actualValue}
         style={
           {
             '--progress-percent': `${progressPercent}%`,
